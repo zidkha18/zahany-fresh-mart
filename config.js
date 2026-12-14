@@ -6,7 +6,7 @@
    (data hanya disimpan dalam pelayar ini).
    ============================================================ */
 window.ZF_CONFIG = {
-  SCRIPT_URL: '',                       // cth: 'https://script.google.com/macros/s/AKfy..../exec'
+  SCRIPT_URL: 'SCRIPT_URL: 'https://script.google.com/macros/s/AKfy....../exec',
   NAMA: 'Zahany Fresh Mart Enterprise',
   WA: '0128315188',                     // nombor WhatsApp tempahan
 
