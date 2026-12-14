@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tempah Ayam Segar – Zahany Fresh Mart</title>
+<meta name="description" content="Tempah ayam segar dan bahagian ayam daripada Zahany Fresh Mart Enterprise. Ambil sendiri atau hantar ke rumah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<style>
+header .wrap{display:grid;gap:6px}
+.hero-tag{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.hero-tag span{background:color-mix(in srgb,var(--bg) 25%,transparent);padding:4px 12px;border-radius:99px;font-size:14px}
+main{padding:22px 0 120px}
+.step{margin-bottom:26px}
+.step h2 small{font:500 15px Inter,sans-serif;color:var(--mut);margin-inline-start:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:var(--bg);cursor:pointer}
+.chips input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+#cari{margin-bottom:10px}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.pc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:8px;background:var(--bg)}
+.pc.on{border-color:var(--sky);box-shadow:0 0 0 2px var(--sky) inset;background:var(--card)}
+.pc .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pc .t b{font-weight:600}
+.pc .t span{font:600 18px Outfit,sans-serif;white-space:nowrap}
+.pc .t span small{font:400 13px Inter,sans-serif;color:var(--mut)}
+.qty{display:flex;gap:6px;align-items:center}
+.qty button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1}
+.qty input{width:90px;text-align:center;border:1px solid var(--line);border-radius:10px;min-height:44px;background:var(--bg)}
+.qty em{font-style:normal;color:var(--mut);font-size:14px}
+.pc select{border:1px solid var(--line);border-radius:10px;min-height:40px;padding:6px 8px;background:var(--bg)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);z-index:5}
+.bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:10px}
+.bar b{font:600 21px Outfit,sans-serif;display:block}
+.bar small{opacity:.8;font-size:13px}
+.bar .btn{background:var(--acc);color:#10223a}
+#done{display:none}
+.ok{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:640px}
+.ok h2{margin-bottom:10px}
+.ok .id{font:600 30px Outfit,sans-serif;color:var(--acc)}
+.ok pre{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+</style>
+</head>
+<body>
+<div class="demo" id="demoBar" hidden>Mod demo: tempahan hanya disimpan dalam pelayar ini sehingga Google Sheet disambung.</div>
+<header>
+ <div class="wrap">
+  <h1 id="nama">Zahany Fresh Mart Enterprise</h1>
+  <div class="sub">Ayam segar diproses setiap hari. Tempah dalam talian, ambil sendiri atau kami hantar.</div>
+  <div class="hero-tag"><span>Ayam bulat &amp; potong</span><span>Bahagian ayam</span><span>Harga runcit &amp; borong</span></div>
+ </div>
+</header>
+
+<main id="formView"><div class="wrap">
+ <form id="f" novalidate>
+ <section class="step">
+  <h2>1. Anda pelanggan jenis apa?</h2>
+  <p class="hint">Harga dipaparkan ikut jenis pelanggan.</p>
+  <div class="chips" id="jenis"></div>
+ </section>
+
+ <section class="step">
+  <h2>2. Pilih ayam <small id="hargaTarikh"></small></h2>
+  <p class="hint">Harga anggaran. Jumlah sebenar ikut berat timbang dan harga semasa hari tempahan.</p>
+  <input class="inp" id="cari" type="search" placeholder="Cari produk, cth: kepak" aria-label="Cari produk">
+  <div class="plist" id="plist"><p class="empty">Memuatkan senarai harga…</p></div>
+ </section>
+
+ <section class="step">
+  <h2>3. Maklumat tempahan</h2>
+  <div class="frm">
+   <label>Nama<input name="nama" required autocomplete="name"></label>
+   <label>No. telefon (WhatsApp)<input name="tel" type="tel" required autocomplete="tel" placeholder="cth: 0123456789"></label>
+   <label>Nama kedai / restoran (jika ada)<input name="syarikat" autocomplete="organization"></label>
+   <label>Tarikh diperlukan<input name="tarikh" type="date" required></label>
+   <label>Masa<select name="masa" id="masa"></select></label>
+   <div class="full"><div style="font-size:14px;color:var(--mut);margin-bottom:6px">Cara terima</div>
+    <div class="chips"><label><input type="radio" name="cara" value="Ambil sendiri" checked><span>Ambil sendiri</span></label><label><input type="radio" name="cara" value="Hantar"><span>Hantar ke alamat</span></label></div></div>
+   <label class="full" id="alamatL" hidden>Alamat penghantaran<textarea name="alamat" rows="2" autocomplete="street-address"></textarea><span class="note">Caj penghantaran berbeza ikut kawasan dan akan dimaklumkan semasa pengesahan.</span></label>
+   <label>Dari mana anda tahu tentang kami?<select name="sumber" id="sumber"></select></label>
+   <label class="full">Catatan<input name="catatan" placeholder="cth: buang kulit, bungkus 1 kg sebungkus"></label>
+  </div>
+ </section>
+ </form>
+</div></main>
+
+<main id="done"><div class="wrap">
+ <div class="ok">
+  <h2>Terima kasih, tempahan diterima!</h2>
+  <div class="note">No. tempahan</div>
+  <div class="id" id="dId"></div>
+  <p>Tekan butang di bawah untuk hantar butiran ke WhatsApp kami. Kami akan sahkan harga, jumlah dan caj penghantaran (jika ada).</p>
+  <div class="btns"><a class="btn acc" id="dWa" target="_blank" rel="noopener">Hantar ke WhatsApp</a><button class="btn gh" id="baru" type="button">Buat tempahan baru</button></div>
+  <h3>Ringkasan</h3>
+  <pre id="dMsg"></pre>
+ </div>
+</div></main>
+
+<div class="bar" id="bar"><div class="wrap">
+ <div><b id="tot">RM 0.00</b><small id="totS">Belum pilih produk</small></div>
+ <button class="btn" id="hantar" type="button">Hantar tempahan</button>
+</div></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const C=window.ZF_CONFIG,URL_=C.SCRIPT_URL;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=v=>{const x=parseFloat(v);return isFinite(x)?x:0};
+const rm=v=>'RM '+n(v).toFixed(2);
+const pad=x=>String(x).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const BLN=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+const tgl=s=>{if(!s)return'';const[y,m,d]=s.split('-');return +d+' '+BLN[+m-1]+' '+y};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)};
+const f=$('#f');
+let P=[],NAMA=C.NAMA,WA=C.WA;const Q={};
+
+$('#nama').textContent=NAMA;
+$('#jenis').innerHTML=C.JENIS.map((j,i)=>`<label><input type="radio" name="jenis" value="${j.id}"${i?'':' checked'}><span>${esc(j.nama)}</span></label>`).join('');
+$('#masa').innerHTML=C.MASA.map(m=>`<option>${esc(m)}</option>`).join('');
+$('#sumber').innerHTML='<option value="">Pilih…</option>'+C.SUMBER.map(s=>`<option>${esc(s)}</option>`).join('');
+const tm=new Date();tm.setDate(tm.getDate()+1);f.tarikh.value=ymd(tm);f.tarikh.min=ymd(new Date());
+
+const jenis=()=>C.JENIS.find(j=>j.id===(f.jenis.value||'awam'))||C.JENIS[0];
+const harga=p=>n(p[jenis().harga]);
+const step=p=>p.unit==='kg'?0.5:1;
+
+function drawList(){const q=$('#cari').value.trim().toLowerCase();const a=P.filter(p=>!q||p.nama.toLowerCase().includes(q));
+ $('#plist').innerHTML=a.length?a.map(p=>{const s=Q[p.kod]||{};const opts=String(p.pilihan||'').split(',').map(x=>x.trim()).filter(Boolean);
+  return`<div class="pc${n(s.q)>0?' on':''}" data-k="${esc(p.kod)}"><div class="t"><b>${esc(p.nama)}</b><span>${rm(harga(p))}<small> / ${esc(p.unit)}</small></span></div>
+  ${opts.length?`<select data-o aria-label="Pilihan ${esc(p.nama)}">${opts.map(o=>`<option${o===s.o?' selected':''}>${esc(o)}</option>`).join('')}</select>`:''}
+  <div class="qty"><button type="button" data-m aria-label="Kurang">−</button><input type="number" min="0" step="${step(p)}" inputmode="decimal" value="${s.q?esc(s.q):''}" placeholder="0" aria-label="Kuantiti ${esc(p.nama)}"><button type="button" data-p aria-label="Tambah">+</button><em>${esc(p.unit)}</em></div></div>`}).join(''):'<p class="empty">Tiada produk dijumpai.</p>';}
+function items(){return P.filter(p=>n((Q[p.kod]||{}).q)>0).map(p=>{const s=Q[p.kod];return{kod:p.kod,produk:p.nama,pilihan:s.o||'',qty:n(s.q),unit:p.unit,harga:harga(p)}})}
+function upd(){const it=items(),t=it.reduce((s,i)=>s+i.qty*i.harga,0);$('#tot').textContent=rm(t);$('#totS').textContent=it.length?`${it.length} produk · anggaran${f.cara.value==='Hantar'?' + caj hantar':''}`:'Belum pilih produk';
+ document.querySelectorAll('.pc').forEach(c=>c.classList.toggle('on',n((Q[c.dataset.k]||{}).q)>0))}
+
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('.pc'),p=P.find(x=>x.kod===c.dataset.k),i=c.querySelector('input');
+ let v=n(i.value)+(b.hasAttribute('data-p')?step(p):-step(p));v=Math.max(0,Math.round(v*100)/100);i.value=v||'';setQ(c,p)});
+$('#plist').addEventListener('input',e=>{const c=e.target.closest('.pc');if(c)setQ(c,P.find(x=>x.kod===c.dataset.k))});
+$('#plist').addEventListener('change',e=>{const c=e.target.closest('.pc');if(c)setQ(c,P.find(x=>x.kod===c.dataset.k))});
+function setQ(c,p){const s=c.querySelector('select');Q[p.kod]={q:n(c.querySelector('input').value),o:s?s.value:''};if(!s&&Q[p.kod].o==='')delete Q[p.kod].o;if(!Q[p.kod].q&&!s)delete Q[p.kod];upd()}
+$('#cari').addEventListener('input',drawList);
+f.addEventListener('change',e=>{if(e.target.name==='jenis'){drawList();upd()}if(e.target.name==='cara'){$('#alamatL').hidden=f.cara.value!=='Hantar';upd()}});
+
+function waNum(w){w=String(w||'').replace(/\D/g,'');return w.startsWith('0')?'6'+w:w}
+function msg(r){return`*Tempahan ${r.id}* – ${NAMA}\nNama: ${r.nama}${r.syarikat?' ('+r.syarikat+')':''}\nTel: ${r.tel}\nJenis: ${r.jenisNama}\nTarikh: ${tgl(r.tarikh)}, ${r.masa}\nCara: ${r.cara}${r.alamat?'\nAlamat: '+r.alamat:''}\n\n${r.items.map(i=>`• ${i.produk}${i.pilihan?' ('+i.pilihan+')':''}: ${i.qty} ${i.unit} × ${rm(i.harga)}`).join('\n')}\n\nAnggaran: ${rm(r.anggaran)}${r.cara==='Hantar'?' + caj penghantaran':''}${r.catatan?'\nCatatan: '+r.catatan:''}`}
+
+$('#hantar').onclick=async()=>{const it=items();
+ if(!it.length){toast('Sila pilih sekurang-kurangnya satu produk');$('#plist').scrollIntoView({behavior:'smooth'});return}
+ for(const k of ['nama','tel','tarikh']){if(!f[k].value.trim()){toast('Sila isi '+(k==='tel'?'no. telefon':k));f[k].focus();return}}
+ if(f.cara.value==='Hantar'&&!f.alamat.value.trim()){toast('Sila isi alamat penghantaran');f.alamat.focus();return}
+ const r={nama:f.nama.value.trim(),tel:f.tel.value.trim(),syarikat:f.syarikat.value.trim(),jenis:jenis().id,jenisNama:jenis().nama,tarikh:f.tarikh.value,masa:f.masa.value,cara:f.cara.value,alamat:f.cara.value==='Hantar'?f.alamat.value.trim():'',sumber:f.sumber.value,catatan:f.catatan.value.trim(),items:it,anggaran:Math.round(it.reduce((s,i)=>s+i.qty*i.harga,0)*100)/100};
+ const b=$('#hantar');b.disabled=true;b.textContent='Menghantar…';
+ try{
+  if(URL_){const res=await fetch(URL_,{method:'POST',body:JSON.stringify({action:'tempah',rekod:r})});const j=await res.json();if(!j.ok)throw new Error(j.error||'Gagal');r.id=j.id}
+  else{const d=new Date();r.id='ZF'+String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();r.masaDibuat=d.toISOString();r.status='Baru';
+   let db={};try{db=JSON.parse(localStorage.getItem('zf-demo-db')||'{}')}catch(e){}db.tempahan=db.tempahan||[];db.tempahan.push({...r,items:JSON.stringify(r.items)});try{localStorage.setItem('zf-demo-db',JSON.stringify(db))}catch(e){}}
+  const m=msg(r);$('#dId').textContent=r.id;$('#dMsg').textContent=m;$('#dWa').href=`https://wa.me/${waNum(WA)}?text=${encodeURIComponent(m)}`;
+  $('#formView').style.display='none';$('#bar').style.display='none';$('#done').style.display='block';scrollTo(0,0);
+ }catch(e){toast('Maaf, tempahan gagal dihantar. Cuba lagi atau WhatsApp kami di '+WA)}
+ b.disabled=false;b.textContent='Hantar tempahan'};
+$('#baru').onclick=()=>{for(const k in Q)delete Q[k];f.reset();f.tarikh.value=ymd(tm);$('#alamatL').hidden=true;drawList();upd();$('#done').style.display='none';$('#formView').style.display='';$('#bar').style.display='';scrollTo(0,0)};
+
+async function load(){
+ if(!URL_){$('#demoBar').hidden=false;let db={};try{db=JSON.parse(localStorage.getItem('zf-demo-db')||'{}')}catch(e){}P=(db.produk&&db.produk.length?db.produk:C.PRODUK_CONTOH);}
+ else{try{const r=await fetch(URL_+'?action=produk');const j=await r.json();if(!j.ok)throw 0;P=j.produk;if(j.tetapan){NAMA=j.tetapan.nama||NAMA;WA=j.tetapan.wa||WA;$('#nama').textContent=NAMA}if(j.tetapan&&j.tetapan.hargaDikemaskini)$('#hargaTarikh').textContent='harga dikemas kini '+j.tetapan.hargaDikemaskini}catch(e){P=C.PRODUK_CONTOH;toast('Senarai harga terkini tidak dapat dimuat. Harga di bawah mungkin tidak terkini.')}}
+ P=P.filter(p=>String(p.aktif||'Ya').toLowerCase()!=='tidak');drawList();upd()}
+load();
+}
+</script>
+</body>
+</html>
